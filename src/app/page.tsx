@@ -1,65 +1,118 @@
-import Image from "next/image";
+"use client";
+
+import React, { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import HeroScene from "@/components/HeroScene";
+import FlowerBurstScene from "@/components/FlowerBurstScene";
+import ScrapbookScene from "@/components/ScrapbookScene";
+import LetterScene from "@/components/LetterScene";
+import ClosingScene from "@/components/ClosingScene";
 
 export default function Home() {
+  const [giftOpened, setGiftOpened] = useState(false);
+  const [showScenes, setShowScenes] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Force scroll to top on refresh
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
+    // Preload images
+    const images = [
+      "/assets/gift-box-before.png",
+      "/assets/gift-box-after.png",
+      "/assets/flower-camera.png",
+      "/assets/birthday-cat-hat.png",
+      "/assets/cherries.png",
+      "/assets/flower-bouquet-deco.png",
+      "/assets/white-plaid-bg.jpg",
+      "/assets/photo1.jpg",
+      "/assets/photo2.jpg",
+      "/assets/photo3.jpg",
+      "/assets/photo4.jpg",
+      "/assets/pink-plaid-bg.jpg",
+      "/assets/spotify-frame.jpg",
+      "/assets/cassette.png",
+      "/assets/spotify-icon.png",
+      "/assets/snoopy.png",
+    ];
+
+    let loaded = 0;
+    images.forEach((src) => {
+      const img = new window.Image();
+      img.onload = () => {
+        loaded++;
+        if (loaded >= images.length) {
+          setTimeout(() => setIsLoading(false), 500);
+        }
+      };
+      img.onerror = () => {
+        loaded++;
+        if (loaded >= images.length) {
+          setTimeout(() => setIsLoading(false), 500);
+        }
+      };
+      img.src = src;
+    });
+
+    // Fallback timeout
+    setTimeout(() => setIsLoading(false), 3000);
+  }, []);
+
+  const handleGiftOpened = () => {
+    setGiftOpened(true);
+    setTimeout(() => setShowScenes(true), 500);
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className={`relative w-full ${!giftOpened ? 'h-screen overflow-hidden' : ''}`}>
+      {/* Loading screen */}
+      <AnimatePresence>
+        {isLoading && (
+          <motion.div
+            className="fixed inset-0 z-[100] bg-[#0B2046] flex flex-col items-center justify-center"
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.8 }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <motion.div
+              animate={{ scale: [1, 1.05, 1], opacity: [0.7, 1, 0.7] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              <h2 className="text-3xl md:text-4xl font-[family-name:var(--font-playfair)] italic text-[#D7B36A]">
+                Made with Love...
+              </h2>
+            </motion.div>
+            <motion.p
+              className="mt-4 text-white/60 text-xs md:text-sm font-[family-name:var(--font-inter)] tracking-[0.2em]"
+              animate={{ opacity: [0.3, 0.8, 0.3] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            >
+              preparing something special
+            </motion.p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Scene 1: Hero with gift box */}
+      <HeroScene onGiftOpened={handleGiftOpened} />
+
+      {/* Remaining scenes - Always fully rendered in the DOM to guarantee 100% smooth auto-scroll without stutter */}
+      <div className="w-full">
+        {/* Scene 2: Flower burst wall */}
+        <FlowerBurstScene />
+
+        {/* Scene 3: Scrapbook collage */}
+        <ScrapbookScene />
+
+        {/* Scene 4: Letter reveal */}
+        <LetterScene />
+
+        {/* Scene 5: Closing with cats */}
+        <ClosingScene />
+      </div>
+    </main>
   );
 }
