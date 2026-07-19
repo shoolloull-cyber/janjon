@@ -3,11 +3,14 @@
 import React from "react";
 
 // Individual SVG flower components with realistic gradients
+let roseIdCounter = 0;
+
 export function Rose({ color = "#e74c6f", size = 60 }: { color?: string; size?: number }) {
+  const uniqueId = React.useMemo(() => `rose-${++roseIdCounter}-${Math.random().toString(36).slice(2, 7)}`, []);
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
       <defs>
-        <radialGradient id={`roseGrad-${color}`} cx="50%" cy="50%">
+        <radialGradient id={uniqueId} cx="50%" cy="50%">
           <stop offset="0%" stopColor={color} />
           <stop offset="60%" stopColor={color} stopOpacity="0.9" />
           <stop offset="100%" stopColor="#8B0A1E" stopOpacity="0.7" />

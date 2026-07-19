@@ -32,8 +32,8 @@ function createFlowerParticle(
   return {
     x, y, delay, active: false,
     imageIndex: Math.floor(Math.random() * 3),
-    targetX: (Math.random() - 0.2) * (screenW * 1.4),
-    targetY: (Math.random() - 0.2) * (screenH * 1.4),
+    targetX: (Math.random() - 0.5) * (screenW * 1.6) + screenW * 0.5,
+    targetY: (Math.random() - 0.5) * (screenH * 1.6) + screenH * 0.5,
     ease: Math.random() * 0.03 + 0.02,
     size: 0,
     targetSize: Math.random() * 180 + 100,
@@ -234,7 +234,7 @@ export default function HeroScene({ onGiftOpened }: HeroSceneProps) {
 
   const TYPING_LINE1 = "happy birthday".length * 0.1 * slowFactor;
   const TYPING_PAUSE = 0.4 * slowFactor;
-  const TYPING_LINE2 = "ahmed".length * 0.15 * slowFactor;
+  const TYPING_LINE2 = "youssef".length * 0.15 * slowFactor;
   const CAT_DELAY_AFTER_TYPING = 0.5 * slowFactor;
   const TOTAL_TYPING_TIME = (TYPING_LINE1 + TYPING_PAUSE + TYPING_LINE2 + CAT_DELAY_AFTER_TYPING) * 1000;
 
@@ -412,11 +412,11 @@ export default function HeroScene({ onGiftOpened }: HeroSceneProps) {
       ? boxEl.getBoundingClientRect().top + boxEl.getBoundingClientRect().height / 2
       : window.innerHeight / 2;
 
-    // Create 600 flower particles
+    // Create 800 flower particles for full screen coverage
     const screenW = window.innerWidth;
     const screenH = window.innerHeight;
     const particles: FlowerParticle[] = [];
-    for (let i = 0; i < 600; i++) {
+    for (let i = 0; i < 800; i++) {
       particles.push(createFlowerParticle(startX, startY, Math.floor(Math.random() * 70), screenW, screenH));
     }
     flowerParticlesRef.current = particles;
@@ -524,7 +524,7 @@ export default function HeroScene({ onGiftOpened }: HeroSceneProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
           >
-            For Ahmed
+            For Youssef
           </motion.h1>
         )}
       </AnimatePresence>
@@ -565,9 +565,9 @@ export default function HeroScene({ onGiftOpened }: HeroSceneProps) {
                   />
                 </div>
 
-                {/* Line 2: AHMED */}
+                {/* Line 2: YOUSSEF */}
                 <div className="flex justify-center items-center flex-wrap mt-1 md:mt-2 text-3xl sm:text-4xl md:text-6xl text-[#D7B36A]">
-                  {"ahmed".split("").map((char, index) => {
+                  {"youssef".split("").map((char, index) => {
                     const totalDelay = TYPING_LINE1 + TYPING_PAUSE + (index * 0.2);
                     return (
                     <motion.span

@@ -38,8 +38,10 @@ function Sparkle({ delay, color, size, x, y }: { delay: number; color: string; s
 
 export default function Sparkles({ count = 30, colors = ["#D7B36A", "#fff", "#F8D7DA", "#E9A5B5"] }: SparkleProps) {
   const [sparkles, setSparkles] = useState<any[]>([]);
+  const colorsRef = React.useRef(colors);
 
   useEffect(() => {
+    const c = colorsRef.current;
     setSparkles(
       Array.from({ length: count }, (_, i) => ({
         id: i,
@@ -47,10 +49,10 @@ export default function Sparkles({ count = 30, colors = ["#D7B36A", "#fff", "#F8
         y: Math.random() * 100,
         size: 2 + Math.random() * 4,
         delay: Math.random() * 5,
-        color: colors[Math.floor(Math.random() * colors.length)],
+        color: c[Math.floor(Math.random() * c.length)],
       }))
     );
-  }, [count, colors]);
+  }, [count]);
 
   if (sparkles.length === 0) return null;
 

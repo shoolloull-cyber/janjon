@@ -165,7 +165,7 @@ export default function FlowerBurstScene() {
                   />
                 </div>
                 <p className="absolute bottom-4 md:bottom-8 left-0 w-full text-center text-[#8B6E5A] font-[family-name:var(--font-inter)] text-sm md:text-lg font-medium">
-                  favorite view ✨
+                  that smile though 😍
                 </p>
               </div>
             </motion.div>
@@ -199,7 +199,7 @@ export default function FlowerBurstScene() {
                   />
                 </div>
                 <p className="absolute bottom-4 md:bottom-8 left-0 w-full text-center text-[#8B6E5A] font-[family-name:var(--font-inter)] text-sm md:text-lg font-medium">
-                  always smiling 🤍
+                  summer vibes 🌊
                 </p>
               </div>
             </motion.div>
@@ -233,7 +233,7 @@ export default function FlowerBurstScene() {
                   />
                 </div>
                 <p className="absolute bottom-4 md:bottom-8 left-0 w-full text-center text-[#8B6E5A] font-[family-name:var(--font-inter)] text-sm md:text-lg font-medium">
-                  us 🫶
+                  my favorite person 🤍
                 </p>
               </div>
             </motion.div>
@@ -267,7 +267,7 @@ export default function FlowerBurstScene() {
                   />
                 </div>
                 <p className="absolute bottom-4 md:bottom-8 left-0 w-full text-center text-[#8B6E5A] font-[family-name:var(--font-inter)] text-sm md:text-lg font-medium">
-                  unforgettable
+                  making memories 🎓
                 </p>
               </div>
             </motion.div>

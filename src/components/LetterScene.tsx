@@ -120,8 +120,8 @@ export default function LetterScene() {
                   transition={{ delay: 0.3 }}
                 >
                   <div className="flex justify-between text-sm md:text-lg text-[#8B6E5A]/70 font-[family-name:var(--font-inter)] mb-6">
-                    <span>From: <strong className="text-[#8B6E5A]">Zoey</strong></span>
-                    <span>For: <strong className="text-[#8B6E5A]">Ahmed</strong></span>
+                    <span>From: <strong className="text-[#8B6E5A]">janjon</strong></span>
+                    <span>For: <strong className="text-[#8B6E5A]">Youssef</strong></span>
                   </div>
                 </motion.div>
 
@@ -133,24 +133,22 @@ export default function LetterScene() {
                   transition={{ delay: 0.6, duration: 1 }}
                 >
                   <p className="font-[family-name:var(--font-playfair)] italic text-xl md:text-3xl text-[#8B0A1E]">
-                    My Dearest Ahmed,
+                    Happy Birthday to the most amazing person in my life. ❤️
                   </p>
                   <p>
-                    Every moment with you feels like a beautiful dream I never want to wake up from. 
-                    You make the ordinary extraordinary, and you fill my world with colors I never knew existed.
+                    I just want you to know how incredibly proud I am of you. Every single day, you inspire me with your strength, your kindness, and the beautiful person you are.
                   </p>
                   <p>
-                    Thank you for being my rock, my best friend, and my favorite person in the entire universe. 
-                    I can&apos;t imagine my life without your smile, your laughter, and the way you make everything better.
+                    You&apos;re truly the best person I&apos;ve ever known, and I feel so lucky to have you in my life. Thank you for making my days brighter just by being you.
                   </p>
                   <p>
-                    On this special day, I want you to know how incredibly grateful I am for you. 
-                    You deserve all the happiness in the world, and I promise to spend every day making sure you feel loved. 💕
+                    No matter what happens, I&apos;ll always be by your side, cheering for you, believing in you, and loving you with all my heart.
                   </p>
-                  <p className="font-[family-name:var(--font-playfair)] italic text-right text-[#8B0A1E] text-xl md:text-2xl pt-4">
-                    Forever yours,
-                    <br />
-                    Zoey 💝
+                  <p>
+                    I hope this year brings you as much happiness as you bring into my life because you deserve nothing but the very best.
+                  </p>
+                  <p>
+                    I love you more than words could ever explain. Happy Birthday, my favorite person. I can&apos;t wait to celebrate many more birthdays with you. 🤍
                   </p>
                 </motion.div>
 

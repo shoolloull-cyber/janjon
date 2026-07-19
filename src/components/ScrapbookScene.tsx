@@ -130,8 +130,8 @@ export default function ScrapbookScene() {
               <iframe 
                 width="100%" 
                 height="100%" 
-                src="https://www.youtube.com/embed/a_vfYHbLr7Y?autoplay=0&controls=1&rel=0&showinfo=0" 
-                title="Amr Diab - We Ghalawtak" 
+                src="https://www.youtube.com/embed/GhQxrCrVSyw?autoplay=0&controls=1&rel=0&showinfo=0" 
+                title="Stephen Sanchez - Until I Found You" 
                 frameBorder="0" 
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                 allowFullScreen
@@ -141,8 +141,8 @@ export default function ScrapbookScene() {
 
             {/* Song Title Overlay */}
             <div className="absolute top-[71.5%] left-0 right-0 text-center px-4 pointer-events-none">
-              <h3 className="text-[#202020] font-bold text-lg leading-tight mb-[1px]" dir="rtl" style={{ fontFamily: "var(--font-playfair)" }}>وغلاوتك</h3>
-              <p className="text-[#505050] text-xs font-medium">Amr Diab - عمرو دياب</p>
+              <h3 className="text-[#202020] font-bold text-lg leading-tight mb-[1px]" style={{ fontFamily: "var(--font-playfair)" }}>Until I Found You</h3>
+              <p className="text-[#505050] text-xs font-medium">Stephen Sanchez</p>
             </div>
           </motion.div>
 

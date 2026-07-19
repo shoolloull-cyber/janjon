@@ -20,24 +20,12 @@ export default function Home() {
     }
     window.scrollTo(0, 0);
 
-    // Preload images
+    // Preload only critical first-screen images (not heavy flower images)
     const images = [
       "/assets/gift-box-before.png",
       "/assets/gift-box-after.png",
-      "/assets/flower-camera.png",
       "/assets/birthday-cat-hat.png",
-      "/assets/cherries.png",
-      "/assets/flower-bouquet-deco.png",
       "/assets/white-plaid-bg.jpg",
-      "/assets/photo1.jpg",
-      "/assets/photo2.jpg",
-      "/assets/photo3.jpg",
-      "/assets/photo4.jpg",
-      "/assets/pink-plaid-bg.jpg",
-      "/assets/spotify-frame.jpg",
-      "/assets/cassette.png",
-      "/assets/spotify-icon.png",
-      "/assets/snoopy.png",
     ];
 
     let loaded = 0;
@@ -46,20 +34,20 @@ export default function Home() {
       img.onload = () => {
         loaded++;
         if (loaded >= images.length) {
-          setTimeout(() => setIsLoading(false), 500);
+          setTimeout(() => setIsLoading(false), 300);
         }
       };
       img.onerror = () => {
         loaded++;
         if (loaded >= images.length) {
-          setTimeout(() => setIsLoading(false), 500);
+          setTimeout(() => setIsLoading(false), 300);
         }
       };
       img.src = src;
     });
 
-    // Fallback timeout
-    setTimeout(() => setIsLoading(false), 3000);
+    // Fallback timeout - don't wait longer than 2s
+    setTimeout(() => setIsLoading(false), 2000);
   }, []);
 
   const handleGiftOpened = () => {
