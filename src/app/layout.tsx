@@ -16,7 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "For Ahmed 💝 | A Digital Love Letter",
+  title: "For Youssef 💝 | A Digital Love Letter",
   description: "A special animated letter and scrapbook",
 };
 
